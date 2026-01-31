@@ -85,37 +85,4 @@ fun MealsScreen(
     }
 }
 
-@Preview(showBackground = true)
-@Composable
-fun MealsScreenPreview() {
-    val factory = MealsViewModelFactory(
-        searchMealByNameUseCase = SearchMealByNameUseCase(
-            repository = object : MealsRepository {
-                override suspend fun searchMealByName(name: String): List<Meal> {
-                    return emptyList()
-                }
-            }
-        ),
-        getMealsUseCase = GetMealsUseCase(
-            repository = object : MealsRepository {
-                override suspend fun searchMealByName(name: String): List<Meal> {
-                    return listOf(
-                        Meal(
-                            id = "1",
-                            name = "Spaghetti Carbonara",
-                            instructions = "1. Cook pasta. 2. Mix eggs, cheese, and pepper. 3. Combine everything.",
-                            imageUrl = ""
-                        ),
-                        Meal(
-                            id = "2",
-                            name = "Chicken Alfredo",
-                            instructions = "1. Cook chicken. 2. Cook pasta. 3. Make Alfredo sauce. 4. Combine everything.",
-                            imageUrl = ""
-                        )
-                    )
-                }
-            }
-        )
-    )
-    MealsScreen(factory = factory)
-}
+
